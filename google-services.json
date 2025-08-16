@@ -1,0 +1,164 @@
+{
+  "project_info": {
+    "project_number": "96389126058",
+    "firebase_url": "https://controlepaliativotest.firebaseio.com",
+    "project_id": "controlepaliativotest",
+    "storage_bucket": "controlepaliativotest.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96389126058:android:0c066ceadd0d77d2637dd3",
+        "android_client_info": {
+          "package_name": "com.controle.paliativo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmzwMBCA5Hv3WSuGJ_iRuyqBCXnuDTjhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96389126058:android:1d1fc3055f0eb4b3637dd3",
+        "android_client_info": {
+          "package_name": "com.controlepaliativo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "96389126058-90rtrhb0jqg9qfee8niel6vlkcirtkbp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.controlepaliativo",
+            "certificate_hash": "77e57943e2ff2438d3ad24be5e21bb3c6625f26d"
+          }
+        },
+        {
+          "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmzwMBCA5Hv3WSuGJ_iRuyqBCXnuDTjhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96389126058:android:e505c86926dba22f637dd3",
+        "android_client_info": {
+          "package_name": "com.paliative.homecarepaliative"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmzwMBCA5Hv3WSuGJ_iRuyqBCXnuDTjhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96389126058:android:801dab555fada0bb637dd3",
+        "android_client_info": {
+          "package_name": "cp.cuidados.paliativos"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmzwMBCA5Hv3WSuGJ_iRuyqBCXnuDTjhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96389126058:android:74e1e1645903fddc637dd3",
+        "android_client_info": {
+          "package_name": "jonathaseloi.com.br.tcc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmzwMBCA5Hv3WSuGJ_iRuyqBCXnuDTjhA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "96389126058-re26cfsl5uat134jpoqk19hfp7glap89.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

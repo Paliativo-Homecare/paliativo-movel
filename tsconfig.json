@@ -1,6 +1,14 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
-  }
+    "jsx": "react-jsx", // Garante que o TypeScript suporta JSX no React
+    "strict": true, // Habilita verificações rigorosas de TypeScript (opcional, mas recomendado)
+    "target": "esnext", // Define o suporte ao JavaScript moderno
+    "module": "esnext", // Usa módulos ECMAScript
+    "moduleResolution": "node", // Resolve módulos no estilo Node.js
+    "esModuleInterop": true, // Garante compatibilidade com CommonJS
+    "skipLibCheck": true, // Ignora a checagem de tipos nas bibliotecas
+    "allowSyntheticDefaultImports": true // Permite importações padrão em módulos ES
+  },
+  "include": ["src/**/*", "src/styled-components.d.ts"]
 }
