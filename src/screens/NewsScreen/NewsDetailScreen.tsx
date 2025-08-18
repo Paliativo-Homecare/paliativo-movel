@@ -10,6 +10,7 @@ const NewsDetailScreen = ({ route, navigation }: { route: any; navigation: any }
 
   const htmlContent = news.content || "<p>Sem conteúdo disponível.</p>";
 
+
   return (
     <View style={{ flex: 1 }}>
       <Appbar.Header>

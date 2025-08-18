@@ -1,8 +1,7 @@
-// MODIFICADO 01/07/2025
 import React, { useEffect, useState } from "react";
 import { View, FlatList, TouchableOpacity } from "react-native";
 import { Text, Card, ActivityIndicator } from "react-native-paper";
-import API from '../../services/api';
+import API, { ensureBaseURL } from '../../services/api';
 import { collection, getDocs } from "firebase/firestore";
 import { firestore } from "../../../firebaseConfig";
 
@@ -11,10 +10,12 @@ const QuestionnaireListScreen = ({ navigation }: { navigation: any }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    console.log('QuestionnarieListScreen');
+    console.log('QuestionnarieListScreen', API);
     
     const fetchData = async () => {
       try {
+        await ensureBaseURL();
+
         const cfgRes = await API.get('/config/routing');
         const useBackend = cfgRes.data.useBackendRouting;
         let data;
