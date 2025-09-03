@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { View } from "react-native";
-import { Text, Button, Menu, TextInput, Checkbox } from "react-native-paper";
+import { View, Dimensions  } from "react-native";
+import { Text, Button, Menu, TextInput, Checkbox, TouchableRipple, useTheme } from "react-native-paper";
 import Slider from "@react-native-community/slider";
 import DateTimePicker from "@react-native-community/datetimepicker";
 
@@ -25,10 +25,13 @@ const DynamicFieldRenderer: React.FC<Props> = ({ field, value, onChange }) => {
   const [sliderTempValue, setSliderTempValue] = useState<number>(value ?? field.min ?? 0);
   const [showDatePicker, setShowDatePicker] = useState(false);
 
+  const { width: screenW } = Dimensions.get("window");
+  const menuWidth = Math.min(screenW - 32, 420); // largura máxima do menu
+
   return (
     <View style={{ marginTop: 16 }}>
-      <Text variant="titleMedium">{field.displayText}</Text>
-      {field.label && <Text variant="bodySmall">{field.label}</Text>}
+      <Text variant="titleMedium" style={{marginBottom: 5}}>{field.displayText}</Text>
+      {field.label && <Text variant="bodySmall" style={{marginBottom: 10, marginLeft: 5}}>{field.label}</Text>}
 
       {/* Texto */}
       {field.type === "text" && (
@@ -58,28 +61,89 @@ const DynamicFieldRenderer: React.FC<Props> = ({ field, value, onChange }) => {
 
       {/* Selecionável */}
       {field.type === "select" && field.options && (
-        <>
-          <Menu
-            visible={menuVisible}
-            onDismiss={() => setMenuVisible(false)}
-            anchor={
-              <Button mode="outlined" onPress={() => setMenuVisible(true)}>
-                {value || "Selecione uma opção"}
-              </Button>
-            }
+  <>
+    <Menu
+      visible={menuVisible}
+      onDismiss={() => setMenuVisible(false)}
+      // dá uma largura confortável p/ evitar quebra desnecessária
+      contentStyle={{ width: menuWidth, paddingVertical: 4 }}
+      // anchor com texto que PODE quebrar linha:
+      anchor={
+        <TouchableRipple
+          onPress={() => setMenuVisible(true)}
+          style={{
+            borderWidth: 1,
+            borderColor: "#C7C7C7",
+            borderRadius: 6,
+            paddingVertical: 12,
+            paddingHorizontal: 12,
+            alignSelf: "stretch",
+            minHeight: 48,
+            justifyContent: "center",
+          }}
+        >
+          <Text style={{ flexShrink: 1 }}>
+            {value || "Selecione uma opção"}
+          </Text>
+        </TouchableRipple>
+      }
+    >
+      {field.options.map((option, index) => {
+        const selected = value === option;
+        return (
+          <TouchableRipple
+            key={index}
+            onPress={() => {
+              onChange(option);
+              setMenuVisible(false);
+            }}
+            style={{
+              paddingVertical: 12,
+              paddingHorizontal: 16,
+              borderRadius: 8,
+              backgroundColor: selected ? "rgba(98, 0, 238, 0.08)" : "transparent",
+            }}
           >
-            {field.options.map((option, index) => (
-              <Menu.Item
-                key={index}
-                title={option}
-                onPress={() => {
-                  onChange(option);
-                  setMenuVisible(false);
+            <View>
+              <Text
+                // sem numberOfLines => pode quebrar em quantas linhas precisar
+                style={{
+                  flexShrink: 1,
+                  color: selected ? "#6200ee" : "#1c1b1f",
+                  fontWeight: selected ? "600" : "400",
                 }}
-              />
-            ))}
-          </Menu>
-        </>
+              >
+                {option}
+              </Text>
+            </View>
+          </TouchableRipple>
+        );
+      })}
+    </Menu>
+  </>
+)}
+      {/* Lista */}
+      {field.type === "list" && field.options && (
+        <View style={{ marginTop: 8 }}>
+          {field.options.map((option, index) => {
+            const selected = value === option;
+            return (
+              <Button
+                key={index}
+                mode={selected ? "contained-tonal" : "outlined"}
+                onPress={() => onChange(option)}
+                style={{
+                  marginBottom: 10,
+                  borderRadius: 12,
+                }}
+                contentStyle={{ paddingVertical: 8 }}
+                textColor={selected ? "#6200ee" : undefined}
+              >
+                {option}
+              </Button>
+            );
+          })}
+        </View>
       )}
 
       {/* Data */}
@@ -127,13 +191,39 @@ const DynamicFieldRenderer: React.FC<Props> = ({ field, value, onChange }) => {
 
       {/* Checkbox */}
       {field.type === "checkbox" && (
-        <Checkbox.Item
-          label={field.displayText}
-          status={value ? "checked" : "unchecked"}
-          onPress={() => onChange(!value)}
-        />
+        <>
+          {field.options && field.options.length > 0 ? (
+            <View style={{ marginTop: 8 }}>
+              {(field.options ?? []).map((option, index) => {
+                const arr: string[] = Array.isArray(value) ? value : [];
+                const checked = arr.includes(option);
+                return (
+                  <Checkbox.Item
+                    key={index}
+                    label={option}
+                    status={checked ? "checked" : "unchecked"}
+                    onPress={() => {
+                      const next = checked
+                        ? arr.filter(v => v !== option)
+                        : [...arr, option];
+                      onChange(next);
+                    }}
+                  />
+                );
+              })}
+            </View>
+          ) : (
+            // compat: se não houver options, mantém boolean único
+            <Checkbox.Item
+              label={field.displayText}
+              status={value ? "checked" : "unchecked"}
+              onPress={() => onChange(!value)}
+            />
+          )}
+        </>
       )}
     </View>
+    
   );
 };
 

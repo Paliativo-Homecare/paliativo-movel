@@ -1,12 +1,13 @@
 {
   "cli": {
-    "version": ">= 15.0.15",
+    "version": ">= 16.0.0",
     "appVersionSource": "remote"
   },
   "build": {
     "development": {
       "developmentClient": true,
       "distribution": "internal",
+      "node": "18.20.3",
       "android": {
         "env": {
           "KOTLIN_VERSION": "1.9.25"
@@ -14,11 +15,21 @@
       }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "node": "18.20.3",
+      "android": {
+        "env": {
+          "KOTLIN_VERSION": "1.9.25"
+        }
+      }
     },
     "production": {
+      "node": "18.20.3",
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "env": {
+          "KOTLIN_VERSION": "1.9.25"
+        }
       },
       "autoIncrement": true
     }
