@@ -53,7 +53,7 @@ const QuestionnaireListScreen = ({ navigation }: { navigation: any }) => {
           >
             <Card style={{ marginBottom: 10, padding: 16 }}>
               <Text variant="titleMedium">
-                {item.quizName || item.name || "Sem nome definido"}
+                {item.quizName || "Sem nome definido"}
               </Text>
             </Card>
           </TouchableOpacity>

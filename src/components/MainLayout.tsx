@@ -5,6 +5,7 @@ import { AuthContext } from '../context/AuthContext';
 import NewsScreen from '../screens/NewsScreen/NewsScreen';
 import QuestionnaireListScreen from '../screens/QuestionnaireScreen/QuestionnaireListScreen';
 import QuestionnaireByIdListScreen from '../screens/QuestionnaireScreen/QuestionnaireByIdListScreen';
+import TesteDesempenho from '../screens/QuestionnaireScreen/TesteDesempenhoScreen'
 
 import {
   Container,
@@ -16,25 +17,25 @@ import {
 
 
 interface MainLayoutProps {
-  navigation: any; // Propriedade de navegação do React Navigation
+  navigation: any;
 }
 
 const MainLayout: React.FC<MainLayoutProps> = ({ navigation }) => {
   const [index, setIndex] = React.useState(0);
-  const [drawerVisible, setDrawerVisible] = useState(false); // Controle do estado do Drawer
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const { user, logout } = useContext(AuthContext)!;
 
   const routes = [
     { key: 'news', title: 'Notícias', focusedIcon: 'newspaper' },
     { key: 'questionnarie', title: 'Questionários', focusedIcon: 'clipboard-list' },
-    // { key: 'faq', title: 'Dúvidas', focusedIcon: 'help-circle' },
+    { key: 'faq', title: 'Desempenho', focusedIcon: 'help-circle' },
     { key: 'respostas', title: 'Respostas', focusedIcon: 'chat' },
   ];
 
   const renderScene = BottomNavigation.SceneMap({
     news: () =>  <NewsScreen navigation={navigation} />,
     questionnarie: () => <QuestionnaireListScreen navigation={navigation} />,
-    faq: () => <NewsScreen navigation={navigation}/>,
+    faq: () => <TesteDesempenho navigation={navigation}/>,
     respostas: () => <QuestionnaireByIdListScreen navigation={navigation} />,
   });
 
@@ -48,17 +49,14 @@ const MainLayout: React.FC<MainLayoutProps> = ({ navigation }) => {
 
   return (
     <Container>
-      {/* AppBar */}
       <Appbar.Header>
         <Appbar.Action icon="menu" onPress={() => setDrawerVisible(true)} />
         <Appbar.Content title={routes[index].title} />
         <Appbar.Action icon="bell" onPress={() => {}} />
       </Appbar.Header>
 
-      {/* Drawer */}
       {drawerVisible && (
         <DrawerContainer>
-          {/* Cabeçalho com informações do usuário */}
           <DrawerHeader>
             <Avatar.Text
               size={64}
@@ -69,8 +67,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ navigation }) => {
           </DrawerHeader>
 
           <Divider />
-
-          {/* Itens do Drawer */}
           <Drawer.Section>
             <Drawer.Item
               label="Home"
@@ -110,7 +106,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ navigation }) => {
             />
           </Drawer.Section>
 
-          {/* Ícone para fechar o Drawer */}
           <DrawerFooter>
             <IconButton
               icon="arrow-left"
@@ -118,8 +113,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ navigation }) => {
               onPress={() => setDrawerVisible(false)}
             />
           </DrawerFooter>
-
-          {/* BottomNavigation */}
        
         </DrawerContainer>
          )}
