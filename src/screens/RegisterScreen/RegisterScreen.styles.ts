@@ -6,7 +6,7 @@ import { ScrollView, View } from 'react-native';
 export const ScrollContainer = styled(ScrollView)`
   flex: 1;
   padding: 16px;
-  background-color: #fff;
+  background-color: ${(p) => p.theme.colors.background};
 `;
 
 // Alinha o conteúdo do scroll

@@ -45,6 +45,17 @@ function ensureInit(): Promise<void> {
   return initPromise;
 }
 
+API.interceptors.response.use(
+  r => r,
+  e => {
+    if (e?.response?.status === 403) {
+      console.log("[API 403] url:", e.config?.url, "hasAuth:", !!e.config?.headers?.Authorization);
+    }
+    return Promise.reject(e);
+  }
+);
+
+
 API.interceptors.request.use(
   async (config) => {
     if (!initialized) {
@@ -59,7 +70,10 @@ API.interceptors.request.use(
       } else {
         config.headers = { Authorization: `Bearer ${token}` } as any;
       }
+     console.log('[TOKEN ->]', token);
     }
+   
+    
     const fullUrl = `${config.baseURL ?? ""}${config.url ?? ""}`;
       console.log("[API →]", (config.method || "get").toUpperCase(), fullUrl);
     return config;

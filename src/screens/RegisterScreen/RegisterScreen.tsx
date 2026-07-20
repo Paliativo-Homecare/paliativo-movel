@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Alert } from 'react-native';
-import { HelperText, Appbar } from 'react-native-paper';
+import { HelperText, Appbar, useTheme } from 'react-native-paper';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -36,6 +36,7 @@ const schema = yup.object().shape({
 });
 
 const RegisterScreen = ({ navigation }: { navigation: any }) => {
+  const theme = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [cpfError, setCpfError] = useState(false); // Controle de erro do CPF
@@ -115,9 +116,12 @@ const RegisterScreen = ({ navigation }: { navigation: any }) => {
   return (
     <>
       {/* Appbar.Header com o botão de voltar */}
-      <Appbar.Header>
-        <Appbar.BackAction onPress={() => navigation.navigate('Login')} />
-        <Appbar.Content title="Cadastro" />
+      <Appbar.Header style={{ backgroundColor: theme.colors.primary, elevation: 0 }}>
+        <Appbar.BackAction iconColor="#fff" onPress={() => navigation.navigate('Login')} />
+        <Appbar.Content
+          title="Cadastro"
+          titleStyle={{ color: '#fff', fontWeight: '700' }}
+        />
       </Appbar.Header>
 
       <ScrollContainer>

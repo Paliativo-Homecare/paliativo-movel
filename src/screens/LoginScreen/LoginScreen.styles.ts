@@ -1,86 +1,104 @@
 import styled from 'styled-components';
-import { Text, View, TouchableOpacity } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
 import { TextInput, Button } from 'react-native-paper';
-
 
 interface TabButtonProps {
   active: boolean;
 }
 
-// Container principal
 export const Container = styled(View)`
   flex: 1;
-  padding: 16px;
-  justify-content: center;
-  background-color: #fff;
+  background-color: ${(p) => p.theme.colors.primary};
 `;
 
-// Título
-export const Title = styled(Text)`
-  font-size: 24px;
+export const HeroSection = styled(View)`
+  padding: 56px 24px 64px;
+  align-items: center;
+`;
+
+export const HeroTitle = styled(Text)`
+  font-size: 28px;
   font-weight: bold;
-  text-align: center;
-  margin-bottom: 32px;
+  color: #fff;
+  margin-top: 20px;
+  letter-spacing: 0.5px;
 `;
 
-// Tabs
+export const HeroSubtitle = styled(Text)`
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6px;
+  text-align: center;
+`;
+
+export const FormCard = styled(View)`
+  flex: 1;
+  background-color: ${(p) => p.theme.colors.surface};
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding: 32px 24px 24px;
+`;
+
 export const TabContainer = styled(View)`
   flex-direction: row;
-  justify-content: center;
-  margin-bottom: 16px;
+  background-color: ${(p) => p.theme.colors.surfaceVariant};
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
 `;
 
 export const TabButton = styled(TouchableOpacity)<TabButtonProps>`
-  padding: 8px 24px;
-  border-bottom-width: 2px;
-  border-bottom-color: ${(props) => (props.active ? '#000' : 'transparent')};
+  flex: 1;
+  padding: 10px 0;
+  align-items: center;
+  border-radius: 10px;
+  background-color: ${(p) => (p.active ? p.theme.colors.surface : 'transparent')};
 `;
 
 export const TabText = styled(Text)<{ active: boolean }>`
-  font-weight: ${(props) => (props.active ? 'bold' : 'normal')};
-  color: ${(props) => (props.active ? '#000' : '#aaa')};
+  font-size: 14px;
+  font-weight: ${(p) => (p.active ? 'bold' : 'normal')};
+  color: ${(p) => (p.active ? p.theme.colors.primary : p.theme.colors.onSurfaceVariant)};
 `;
 
-// Inputs
 export const StyledInput = styled(TextInput)`
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 `;
 
-// Botão de login
 export const LoginButton = styled(Button)`
-  margin-top: 16px;
-  padding: 8px;
+  margin-top: 8px;
+  border-radius: 28px;
 `;
 
-// Divisor
 export const Divider = styled(Text)`
   text-align: center;
-  margin: 16px 0;
+  margin: 20px 0;
+  color: ${(p) => p.theme.colors.onSurfaceVariant};
+  font-size: 13px;
 `;
 
-// Botões sociais
 export const SocialContainer = styled(View)`
   flex-direction: row;
-  justify-content: space-evenly;
+  column-gap: 12px;
 `;
 
 export const SocialButton = styled(Button)`
   flex: 1;
-  margin: 0 8px;
+  border-radius: 12px;
 `;
 
-// Footer
 export const Footer = styled(View)`
-  flex-direction: row;
-  justify-content: center;
-  margin-top: 16px;
+  align-items: center;
+  margin-top: 24px;
 `;
 
 export const FooterText = styled(Text)`
   font-size: 14px;
+  color: ${(p) => p.theme.colors.onBackground};
 `;
 
 export const FooterLink = styled(Text)`
-  color: ${(props) => props.theme.colors.primary};
+  color: ${(p) => p.theme.colors.primary};
   font-weight: bold;
+  font-size: 14px;
 `;

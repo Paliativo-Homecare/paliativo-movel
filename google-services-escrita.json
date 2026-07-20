@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "728733091158",
+    "project_id": "paliativo-desempenho",
+    "storage_bucket": "paliativo-desempenho.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:728733091158:android:26f1857fdb676fbcb482f7",
+        "android_client_info": {
+          "package_name": "com.paliative.homecarepaliative"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQbvg2Z5SVwYoLEiwowr-uU-ea8lXCAVY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
