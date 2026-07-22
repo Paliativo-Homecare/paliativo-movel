@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from 'styled-components/native';
 import { Text, TextInput, Button } from 'react-native-paper';
 import { ScrollView, View } from 'react-native';
 

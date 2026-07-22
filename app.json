@@ -23,13 +23,20 @@
         "backgroundColor": "#ffffff"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "@react-native-community/datetimepicker"
+    ],
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     },
+    "owner": "matheusbrmartinss-team",
     "extra": {
       "eas": {
-        "projectId": "cda794d8-3d1f-4eff-acf1-f3f42be7ca7e"
+        "projectId": "535225cc-b299-4197-9f76-333cf87c225a"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/535225cc-b299-4197-9f76-333cf87c225a"
     }
   }
 }

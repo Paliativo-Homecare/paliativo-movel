@@ -1,6 +1,6 @@
 import { Drawer } from 'react-native-paper';
 import { View, TouchableOpacity, Text } from 'react-native';
-import styled from 'styled-components';
+import styled from 'styled-components/native';
 
 export const Container = styled(View)`
   flex: 1;
