@@ -46,12 +46,18 @@ para só testar): https://expo.dev/accounts/matheusbrmartinss-team/settings/memb
 
 ## Se o Node do sistema reclamar de versão (EBADENGINE)
 
-Este projeto (SDK 54 / Metro 0.83) exige Node **>= 20.19.4**. Se o Node instalado
+Este projeto (SDK 57 / React Native 0.86) exige Node **>= 22.13**. Se o Node instalado
 globalmente for mais antigo, prefixe os comandos com o Node correto, por exemplo:
 
 ```
-export PATH="/c/Users/mathe/AppData/Local/claude-node/node-v20.20.2-win-x64:$PATH"
+export PATH="/c/Users/mathe/AppData/Local/claude-node/node-v22.23.3-win-x64:$PATH"
 ```
+
+## "Not compatible with this version of Expo Go"
+
+O Expo Go das lojas só roda o SDK mais recente da Expo. Quando sair um SDK novo,
+o app precisa ser atualizado (`npx expo install expo@^<versão> && npx expo install --fix`)
+e o update republicado, senão os testadores com Expo Go atualizado verão esse erro.
 
 (ajuste o caminho se o Node portátil tiver sido movido ou removido)
 

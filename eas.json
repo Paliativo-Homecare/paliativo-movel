@@ -7,31 +7,18 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "node": "18.20.3",
-      "android": {
-        "env": {
-          "KOTLIN_VERSION": "1.9.25"
-        }
-      },
+      "node": "22.23.3",
       "channel": "development"
     },
     "preview": {
       "distribution": "internal",
-      "node": "18.20.3",
-      "android": {
-        "env": {
-          "KOTLIN_VERSION": "1.9.25"
-        }
-      },
+      "node": "22.23.3",
       "channel": "preview"
     },
     "production": {
-      "node": "18.20.3",
+      "node": "22.23.3",
       "android": {
-        "buildType": "apk",
-        "env": {
-          "KOTLIN_VERSION": "1.9.25"
-        }
+        "buildType": "apk"
       },
       "autoIncrement": true,
       "channel": "production"
