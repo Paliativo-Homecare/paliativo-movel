@@ -22,6 +22,7 @@
     "crypto-js": "^4.2.0",
     "expo": "~57.0.26",
     "expo-dev-client": "~57.0.19",
+    "expo-font": "~57.0.4",
     "expo-speech": "~57.0.3",
     "expo-splash-screen": "~57.0.9",
     "expo-status-bar": "~57.0.1",
@@ -55,5 +56,15 @@
     "prettier": "^3.4.2",
     "typescript": "~6.0.3"
   },
-  "private": true
+  "private": true,
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": [
+          "react-native-render-html",
+          "react-native-vector-icons"
+        ]
+      }
+    }
+  }
 }
